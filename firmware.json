@@ -5,13 +5,22 @@
   "tamanho": 1391280,
   "notas": {
     "en": [
-      "Maintenance mode over Wi-Fi: settings and updates without a cable."
+      "Maintenance mode over Wi-Fi: settings and updates without a cable.",
+      "English, Portuguese and Spanish, chosen by the flags on the System screen.",
+      "History built by the board itself when reading over Bluetooth.",
+      "System screen shows Bluetooth signal, readings per second and firmware version."
     ],
     "pt": [
-      "Modo manutenção pelo Wi-Fi: configuração e atualização sem cabo."
+      "Modo manutenção pelo Wi-Fi: configuração e atualização sem cabo.",
+      "Inglês, português e espanhol, escolhidos pelas bandeiras na tela Sistema.",
+      "Histórico montado pela própria placa na leitura pelo Bluetooth.",
+      "Tela Sistema mostra o sinal do Bluetooth, as leituras por segundo e a versão do firmware."
     ],
     "es": [
-      "Modo mantenimiento por Wi-Fi: configuración y actualización sin cable."
+      "Modo mantenimiento por Wi-Fi: configuración y actualización sin cable.",
+      "Inglés, portugués y español, elegidos con las banderas en la pantalla Sistema.",
+      "Historial armado por la propia placa en la lectura por Bluetooth.",
+      "La pantalla Sistema muestra la señal Bluetooth, las lecturas por segundo y la versión del firmware."
     ]
   }
 }
