@@ -29,9 +29,10 @@
   .titulo { flex: 1; min-width: 220px; }
   .bandeiras { display: flex; gap: 6px; }
   .bandeiras button {
-    font-size: 1.6rem; line-height: 1; background: none; border: 2px solid transparent;
+    line-height: 0; background: none; border: 2px solid transparent;
     border-radius: 8px; padding: 4px 6px; cursor: pointer; opacity: .45;
   }
+  .bandeiras svg { border-radius: 3px; display: block; }
   .bandeiras button.sel { opacity: 1; border-color: var(--borda); background: var(--cartao); }
   .versao {
     display: inline-flex; gap: 10px; align-items: center; margin-top: 10px;
@@ -91,9 +92,9 @@
       <div class="versao"><span data-t="versao"></span> <b id="ver">…</b> <span id="data"></span></div>
     </div>
     <div class="bandeiras">
-      <button data-l="en" title="English">&#x1F1FA;&#x1F1F8;</button>
-      <button data-l="pt" title="Português">&#x1F1E7;&#x1F1F7;</button>
-      <button data-l="es" title="Español">&#x1F1EA;&#x1F1F8;</button>
+      <button data-l="en" title="English"><svg viewBox="0 0 30 20" width="30" height="20"><rect width="30" height="20" fill="#b22234"/><g fill="#fff"><rect y="1.54" width="30" height="1.54"/><rect y="4.62" width="30" height="1.54"/><rect y="7.69" width="30" height="1.54"/><rect y="10.77" width="30" height="1.54"/><rect y="13.85" width="30" height="1.54"/><rect y="16.92" width="30" height="1.54"/></g><rect width="13" height="10.77" fill="#3c3b6e"/></svg></button>
+      <button data-l="pt" title="Português"><svg viewBox="0 0 30 20" width="30" height="20"><rect width="30" height="20" fill="#009c3b"/><path d="M15 2.5 27.5 10 15 17.5 2.5 10z" fill="#ffdf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/></svg></button>
+      <button data-l="es" title="Español"><svg viewBox="0 0 30 20" width="30" height="20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg></button>
     </div>
   </div>
 </header>
