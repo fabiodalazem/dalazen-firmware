@@ -1,0 +1,17 @@
+{
+  "versao": "1.3",
+  "data": "2026-12-02",
+  "bin": "shunt.ino.bin",
+  "tamanho": 1391280,
+  "notas": {
+    "en": [
+      "Maintenance mode over Wi-Fi: settings and updates without a cable."
+    ],
+    "pt": [
+      "Modo manutenção pelo Wi-Fi: configuração e atualização sem cabo."
+    ],
+    "es": [
+      "Modo mantenimiento por Wi-Fi: configuración y actualización sin cable."
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalazen Battery Monitor · Firmware</title>
+<link rel="icon" href="logo.webp">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --fundo: #080c14; --cartao: #121927; --borda: #232c3d; --texto: #e8ecf2;
+    --suave: #8a94a6; --laranja: #ff9828; --verde: #2ecc71; --azul: #409cff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .topo {
+    background: linear-gradient(180deg, #141c2b, var(--fundo));
+    border-bottom: 1px solid var(--borda);
+  }
+  .topo .in, main { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  .topo .in { display: flex; align-items: center; gap: 18px; padding-top: 22px; padding-bottom: 26px; flex-wrap: wrap; }
+  .topo img { width: 110px; height: auto; }
+  .topo h1 { margin: 0; font-size: 1.6rem; letter-spacing: -.01em; }
+  .topo h1 span { color: var(--laranja); }
+  .topo p { margin: 4px 0 0; color: var(--suave); }
+  .titulo { flex: 1; min-width: 220px; }
+  .bandeiras { display: flex; gap: 6px; }
+  .bandeiras button {
+    font-size: 1.6rem; line-height: 1; background: none; border: 2px solid transparent;
+    border-radius: 8px; padding: 4px 6px; cursor: pointer; opacity: .45;
+  }
+  .bandeiras button.sel { opacity: 1; border-color: var(--borda); background: var(--cartao); }
+  .versao {
+    display: inline-flex; gap: 10px; align-items: center; margin-top: 10px;
+    background: var(--cartao); border: 1px solid var(--borda); border-radius: 999px;
+    padding: 4px 14px; font-size: .9rem; color: var(--suave);
+  }
+  .versao b { color: var(--verde); }
+  main { padding-top: 28px; padding-bottom: 40px; }
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 720px) { .grade { grid-template-columns: 1fr; } }
+  .cartao {
+    background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px;
+    padding: 22px; display: flex; flex-direction: column;
+  }
+  .cartao h2 { margin: 0 0 4px; font-size: 1.15rem; }
+  .cartao .sub { color: var(--suave); margin: 0 0 16px; font-size: .95rem; }
+  .etiqueta {
+    align-self: flex-start; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; border-radius: 6px; padding: 2px 8px; margin-bottom: 10px;
+  }
+  .e1 { background: rgba(255,152,40,.15); color: var(--laranja); }
+  .e2 { background: rgba(64,156,255,.15); color: var(--azul); }
+  ol { margin: 0 0 18px; padding-left: 1.2em; }
+  ol li { margin: 6px 0; }
+  ol li::marker { color: var(--suave); }
+  .acao { margin-top: auto; }
+  .botao {
+    display: block; width: 100%; text-align: center; border: 0; border-radius: 10px;
+    padding: 14px 18px; font: 600 1rem system-ui, sans-serif; cursor: pointer;
+    text-decoration: none; color: #101010; background: var(--laranja);
+  }
+  .botao.azul { background: var(--azul); color: #fff; }
+  .botao:hover { filter: brightness(1.08); }
+  .nota { color: var(--suave); font-size: .85rem; margin: 10px 0 0; }
+  .aviso {
+    background: rgba(236,64,64,.12); border: 1px solid rgba(236,64,64,.35); border-radius: 10px;
+    padding: 12px; font-size: .9rem;
+  }
+  a { color: var(--azul); }
+  .req { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .req li {
+    font-size: .85rem; background: #0d1320; border: 1px solid var(--borda); border-radius: 999px; padding: 3px 10px;
+  }
+  .notas { margin-top: 26px; }
+  .notas h3 { font-size: 1rem; margin: 0 0 8px; color: var(--suave); font-weight: 600; }
+  .notas ul { margin: 0; padding-left: 1.2em; color: var(--suave); }
+  footer { color: var(--suave); font-size: .85rem; text-align: center; padding: 10px 20px 30px; }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="in">
+    <img src="logo.webp" alt="Dalazen Motorhomes">
+    <div class="titulo">
+      <h1 data-t="titulo"></h1>
+      <p data-t="subtitulo"></p>
+      <div class="versao"><span data-t="versao"></span> <b id="ver">…</b> <span id="data"></span></div>
+    </div>
+    <div class="bandeiras">
+      <button data-l="en" title="English">&#x1F1FA;&#x1F1F8;</button>
+      <button data-l="pt" title="Português">&#x1F1E7;&#x1F1F7;</button>
+      <button data-l="es" title="Español">&#x1F1EA;&#x1F1F8;</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grade">
+    <section class="cartao">
+      <span class="etiqueta e1" data-t="novaEtq"></span>
+      <h2 data-t="novaTit"></h2>
+      <p class="sub" data-t="novaSub"></p>
+      <ul class="req">
+        <li data-t="req1"></li><li data-t="req2"></li><li data-t="req3"></li>
+      </ul>
+      <ol>
+        <li data-t="nova1"></li>
+        <li data-t="nova2"></li>
+        <li data-t="nova3"></li>
+        <li data-t="nova4"></li>
+        <li data-t="nova5"></li>
+      </ol>
+      <div class="acao">
+        <esp-web-install-button manifest="manifest.json">
+          <button slot="activate" class="botao" data-t="instalar"></button>
+          <div slot="unsupported" class="aviso" data-t="semSuporte"></div>
+          <div slot="not-allowed" class="aviso" data-t="semHttps"></div>
+        </esp-web-install-button>
+        <p class="nota" data-t="driver"></p>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <span class="etiqueta e2" data-t="atuEtq"></span>
+      <h2 data-t="atuTit"></h2>
+      <p class="sub" data-t="atuSub"></p>
+      <ol>
+        <li data-t="atu1"></li>
+        <li data-t="atu2"></li>
+        <li data-t="atu3"></li>
+        <li data-t="atu4"></li>
+        <li data-t="atu5"></li>
+      </ol>
+      <div class="acao">
+        <a class="botao azul" id="baixar" href="firmware/shunt.ino.bin" download data-t="baixar"></a>
+        <p class="nota" data-t="atuNota"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="notas" id="notas" hidden>
+    <h3 data-t="novidades"></h3>
+    <ul id="lista"></ul>
+  </div>
+</main>
+
+<footer>Dalazen Motorhomes · <span data-t="rodape"></span></footer>
+
+<script>
+const T = {
+  en: {
+    titulo: 'Battery Monitor <span>firmware</span>',
+    subtitulo: 'Install on a new board or update one that is already in a motorhome.',
+    versao: 'Latest version',
+    novaEtq: 'New board', novaTit: 'First install (USB cable)',
+    novaSub: 'For a board fresh out of the box. Erases everything and installs the monitor.',
+    req1: 'Computer with Chrome or Edge', req2: 'USB data cable', req3: 'About 1 minute',
+    nova1: 'Plug the board into the computer.',
+    nova2: 'Click <b>Install</b> and pick the board\'s port (USB-SERIAL CH340).',
+    nova3: 'Wait for it to finish, then unplug and power the board.',
+    nova4: 'Tap the arrows to calibrate the touch screen (only the first time).',
+    nova5: 'The board opens <b>maintenance mode</b>: join its Wi-Fi with your phone and enter the battery capacity and the SmartShunt key.',
+    instalar: 'Install on the board',
+    semSuporte: 'This browser cannot talk to USB devices. Use Chrome or Edge on a computer (not on a phone).',
+    semHttps: 'Open this page over https to install.',
+    driver: 'Board not showing up? Install the <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">CH340 driver</a> and plug it in again.',
+    atuEtq: 'Installed board', atuTit: 'Update over Wi-Fi (no cable)',
+    atuSub: 'For a board that is already working. Keeps the key, capacity and history.',
+    atu1: 'Download the update file below on your phone.',
+    atu2: 'On the board, open <b>System</b> and tap <b>Maintenance</b>.',
+    atu3: 'Join the board\'s Wi-Fi (<i>Dalazen-Monitor-…</i>) with the password shown on its screen.',
+    atu4: 'On the page that opens, under <b>Update firmware</b>, choose the file and tap <b>Send and restart</b>.',
+    atu5: 'The board restarts on the new version (check it under System).',
+    baixar: 'Download update (.bin)',
+    atuNota: 'If the update fails, the board keeps the version it already had.',
+    novidades: 'What\'s new',
+    rodape: 'Battery monitor for motorhomes and trailers'
+  },
+  pt: {
+    titulo: 'Monitor de Bateria <span>firmware</span>',
+    subtitulo: 'Instale numa placa nova ou atualize uma que já está no motorhome.',
+    versao: 'Versão mais recente',
+    novaEtq: 'Placa nova', novaTit: 'Primeira instalação (cabo USB)',
+    novaSub: 'Para uma placa recém-chegada. Apaga tudo e instala o monitor.',
+    req1: 'Computador com Chrome ou Edge', req2: 'Cabo USB de dados', req3: 'Cerca de 1 minuto',
+    nova1: 'Ligue a placa no computador.',
+    nova2: 'Clique em <b>Instalar</b> e escolha a porta da placa (USB-SERIAL CH340).',
+    nova3: 'Espere terminar, desconecte e ligue a placa na alimentação.',
+    nova4: 'Toque nas setas para calibrar o toque (só da primeira vez).',
+    nova5: 'A placa abre o <b>modo manutenção</b>: conecte o celular no Wi-Fi dela e preencha a capacidade da bateria e a chave do SmartShunt.',
+    instalar: 'Instalar na placa',
+    semSuporte: 'Este navegador não acessa dispositivos USB. Use o Chrome ou o Edge num computador (não no celular).',
+    semHttps: 'Abra esta página por https para instalar.',
+    driver: 'A placa não aparece? Instale o <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">driver CH340</a> e conecte de novo.',
+    atuEtq: 'Placa instalada', atuTit: 'Atualizar pelo Wi-Fi (sem cabo)',
+    atuSub: 'Para uma placa que já está funcionando. Mantém a chave, a capacidade e o histórico.',
+    atu1: 'Baixe no celular o arquivo de atualização abaixo.',
+    atu2: 'Na placa, abra <b>Sistema</b> e toque em <b>Manutenção</b>.',
+    atu3: 'Conecte no Wi-Fi da placa (<i>Dalazen-Monitor-…</i>) com a senha que aparece na tela.',
+    atu4: 'Na página que abrir, em <b>Atualizar firmware</b>, escolha o arquivo e toque em <b>Enviar e reiniciar</b>.',
+    atu5: 'A placa reinicia na versão nova (confira em Sistema).',
+    baixar: 'Baixar atualização (.bin)',
+    atuNota: 'Se a atualização falhar, a placa continua com a versão que já tinha.',
+    novidades: 'Novidades',
+    rodape: 'Monitor de bateria para motorhomes e trailers'
+  },
+  es: {
+    titulo: 'Monitor de Batería <span>firmware</span>',
+    subtitulo: 'Instale en una placa nueva o actualice una que ya está en el motorhome.',
+    versao: 'Última versión',
+    novaEtq: 'Placa nueva', novaTit: 'Primera instalación (cable USB)',
+    novaSub: 'Para una placa recién llegada. Borra todo e instala el monitor.',
+    req1: 'Computadora con Chrome o Edge', req2: 'Cable USB de datos', req3: 'Cerca de 1 minuto',
+    nova1: 'Conecte la placa a la computadora.',
+    nova2: 'Haga clic en <b>Instalar</b> y elija el puerto de la placa (USB-SERIAL CH340).',
+    nova3: 'Espere a que termine, desconecte y alimente la placa.',
+    nova4: 'Toque las flechas para calibrar la pantalla táctil (solo la primera vez).',
+    nova5: 'La placa abre el <b>modo mantenimiento</b>: conecte el celular a su Wi-Fi y complete la capacidad de la batería y la clave del SmartShunt.',
+    instalar: 'Instalar en la placa',
+    semSuporte: 'Este navegador no accede a dispositivos USB. Use Chrome o Edge en una computadora (no en el celular).',
+    semHttps: 'Abra esta página por https para instalar.',
+    driver: '¿La placa no aparece? Instale el <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">driver CH340</a> y conéctela de nuevo.',
+    atuEtq: 'Placa instalada', atuTit: 'Actualizar por Wi-Fi (sin cable)',
+    atuSub: 'Para una placa que ya funciona. Conserva la clave, la capacidad y el historial.',
+    atu1: 'Descargue en el celular el archivo de actualización de abajo.',
+    atu2: 'En la placa, abra <b>Sistema</b> y toque <b>Mantenimiento</b>.',
+    atu3: 'Conéctese al Wi-Fi de la placa (<i>Dalazen-Monitor-…</i>) con la clave que aparece en la pantalla.',
+    atu4: 'En la página que se abre, en <b>Actualizar firmware</b>, elija el archivo y toque <b>Enviar y reiniciar</b>.',
+    atu5: 'La placa se reinicia en la nueva versión (verifique en Sistema).',
+    baixar: 'Descargar actualización (.bin)',
+    atuNota: 'Si la actualización falla, la placa sigue con la versión que ya tenía.',
+    novidades: 'Novedades',
+    rodape: 'Monitor de batería para motorhomes y tráileres'
+  }
+};
+
+let info = null;
+function idiomaInicial() {
+  const salvo = localStorage.getItem('idioma');
+  if (salvo && T[salvo]) return salvo;
+  const n = (navigator.language || 'en').slice(0, 2);
+  return T[n] ? n : 'en';
+}
+function aplicar(l) {
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T[l][el.dataset.t] || ''; });
+  document.querySelectorAll('.bandeiras button').forEach(b => b.classList.toggle('sel', b.dataset.l === l));
+  localStorage.setItem('idioma', l);
+  if (info) {
+    const d = new Date(info.data + 'T12:00:00');
+    document.getElementById('data').textContent = '· ' + d.toLocaleDateString(l === 'en' ? 'en-US' : l);
+    const lista = document.getElementById('lista');
+    const notas = (info.notas && (info.notas[l] || info.notas.en)) || [];
+    lista.innerHTML = notas.map(n => '<li>' + n + '</li>').join('');
+    document.getElementById('notas').hidden = notas.length === 0;
+  }
+}
+document.querySelectorAll('.bandeiras button').forEach(b => b.onclick = () => aplicar(b.dataset.l));
+let atual = idiomaInicial();
+aplicar(atual);
+fetch('firmware.json', {cache: 'no-store'}).then(r => r.json()).then(j => {
+  info = j;
+  document.getElementById('ver').textContent = 'v' + j.versao;
+  document.getElementById('baixar').href = 'firmware/' + j.bin;
+  document.getElementById('baixar').setAttribute('download', 'dalazen-monitor-v' + j.versao + '.bin');
+  aplicar(localStorage.getItem('idioma') || atual);
+}).catch(() => { document.getElementById('ver').textContent = '-'; });
+</script>
+</body>
+</html>

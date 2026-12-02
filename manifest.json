@@ -1,0 +1,16 @@
+{
+  "name": "Dalazen Battery Monitor",
+  "version": "1.3",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "firmware/shunt.ino.merged.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
