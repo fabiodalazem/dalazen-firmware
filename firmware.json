@@ -1,26 +1,26 @@
 {
-  "versao": "1.3",
-  "data": "2026-12-02",
+  "versao": "1.4",
+  "data": "2026-12-07",
   "bin": "shunt.ino.bin",
-  "tamanho": 1390928,
+  "tamanho": 1420080,
   "notas": {
     "en": [
-      "Maintenance mode over Wi-Fi: settings and updates without a cable.",
-      "English, Portuguese and Spanish, chosen by the flags on the System screen.",
-      "History built by the board itself when reading over Bluetooth.",
-      "System screen shows Bluetooth signal, readings per second and firmware version."
+      "New board: JC3248W535C, with a 3.5\" capacitive touch screen and every screen redrawn for it.",
+      "Start screen with the logo, language flags and Set up; the Wi-Fi only turns on when you tap Set up.",
+      "No more simulated data: until the SmartShunt is found, the board shows what it is looking for. The simulator only runs in demo mode.",
+      "The battery capacity no longer has a default: enter it in maintenance mode."
     ],
     "pt": [
-      "Modo manutenção pelo Wi-Fi: configuração e atualização sem cabo.",
-      "Inglês, português e espanhol, escolhidos pelas bandeiras na tela Sistema.",
-      "Histórico montado pela própria placa na leitura pelo Bluetooth.",
-      "Tela Sistema mostra o sinal do Bluetooth, as leituras por segundo e a versão do firmware."
+      "Placa nova: JC3248W535C, com tela touch capacitiva de 3,5\" e todas as telas redesenhadas para ela.",
+      "Tela inicial com a logo, as bandeiras do idioma e Configurar; o Wi-Fi só liga quando você toca em Configurar.",
+      "Sem dados simulados: até achar o SmartShunt, a placa mostra o que está procurando. O simulador só roda no modo demonstração.",
+      "A capacidade da bateria não tem mais valor padrão: informe no modo manutenção."
     ],
     "es": [
-      "Modo mantenimiento por Wi-Fi: configuración y actualización sin cable.",
-      "Inglés, portugués y español, elegidos con las banderas en la pantalla Sistema.",
-      "Historial armado por la propia placa en la lectura por Bluetooth.",
-      "La pantalla Sistema muestra la señal Bluetooth, las lecturas por segundo y la versión del firmware."
+      "Placa nueva: JC3248W535C, con pantalla táctil capacitiva de 3,5\" y todas las pantallas rediseñadas para ella.",
+      "Pantalla de inicio con el logo, las banderas de idioma y Configurar; el Wi-Fi solo se enciende al tocar Configurar.",
+      "Sin datos simulados: hasta encontrar el SmartShunt, la placa muestra lo que está buscando. El simulador solo funciona en modo demostración.",
+      "La capacidad de la batería ya no tiene valor predeterminado: ingrésela en el modo mantenimiento."
     ]
   }
 }
